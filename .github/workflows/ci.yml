@@ -59,6 +59,25 @@ jobs:
       - run: uv sync --frozen --group test
       - run: uv run --no-sync pytest --cov --cov-report=term --cov-report=xml
 
+  tests-minimum-versions:
+    name: Tests (minimum dependency versions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
+      # The lockfile pins recent versions, so the lower bounds in
+      # pyproject.toml are only tested here: core dependencies at their lowest
+      # allowed versions, test tools at their newest.
+      - run: uv venv
+      - run: uv pip install --resolution lowest-direct .
+      - run: uv pip install --group test
+      - run: uv pip list
+      - run: uv run --no-sync pytest
+
   tests-all-extras:
     name: Tests with all extras (PyTorch on CPU)
     runs-on: ubuntu-latest
@@ -142,7 +161,14 @@ jobs:
   ci-passed:
     name: CI passed
     if: always()
-    needs: [lint, tests, tests-all-extras, tests-pypy, docs, package]
+    needs:
+      - lint
+      - tests
+      - tests-minimum-versions
+      - tests-all-extras
+      - tests-pypy
+      - docs
+      - package
     runs-on: ubuntu-latest
     steps:
       - name: Check results of all required jobs

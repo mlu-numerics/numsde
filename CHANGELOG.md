@@ -33,6 +33,8 @@ entries here only refer to their errata ID.
   and `float` where an integer is expected), `ValueError` for invalid values.
 - CI job that builds the wheel, checks its metadata and runs the test suite
   against the installed package.
+- CI job and `nox` session that run the test suite with the lowest allowed
+  versions of the core dependencies.
 - Theory page on Brownian motion and the Brownian bridge.
 - Backend layer: `array_namespace` and `namespace_for` for Array API namespace
   resolution; `RandomNumberGenerator` and `default_rng` for reproducible,
@@ -67,3 +69,7 @@ entries here only refer to their errata ID.
 - Port of the legacy script `num_exp_GBM.py` (Euler–Maruyama part) as
   `examples/strong_error_gbm.py`, and a regression test that reproduces the
   legacy errors from stored reference data.
+
+### Changed
+
+- NumPy 2.1 is the lowest supported version (previously 1.26).

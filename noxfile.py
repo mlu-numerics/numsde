@@ -47,6 +47,14 @@ def tests(session: nox.Session) -> None:
     session.run("pytest", "--cov", "--cov-report=term", *session.posargs)
 
 
+@nox.session(python=PYTHONS[0])
+def minimum_versions(session: nox.Session) -> None:
+    """Run the fast suite with the lowest allowed core dependencies."""
+    session.install("--resolution", "lowest-direct", ".")
+    session.install("--group", "test")
+    session.run("pytest", *session.posargs)
+
+
 @nox.session(python=PYTHONS[-1])
 def tests_all_extras(session: nox.Session) -> None:
     """Run the fast suite with all optional dependencies (PyTorch on CPU)."""

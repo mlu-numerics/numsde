@@ -476,8 +476,9 @@ side.
   maintainer's local machine (`nox -s gpu`). A passing local GPU run is part of
   every release gate from the first PyTorch release on.
 - CI matrix: CPython 3.11–3.14 on Ubuntu, the newest version on macOS and
-  Windows, PyPy 3.11 with the NumPy backend, a minimal-dependency job and an
-  all-extras job. `nox` sessions mirror the CI jobs.
+  Windows, PyPy 3.11 with the NumPy backend, a job with the lowest allowed
+  versions of the core dependencies and an all-extras job. `nox` sessions
+  mirror the CI jobs.
 
 ## Documentation
 
@@ -504,7 +505,7 @@ entry by its ID.
 | Repository | `github.com/mlu-numerics/numsde`; `main` protected, every change through a pull request with green CI |
 | License | BSD-3-Clause |
 | Python | ≥ 3.11 |
-| Core dependencies | NumPy, `array-api-compat`; SciPy only once a module needs it |
+| Core dependencies | NumPy ≥ 2.1, `array-api-compat`; SciPy only once a module needs it |
 | Optional extras | `[symbolic]` SymPy, `[plot]` matplotlib, `[torch]` PyTorch, `[all]` |
 | Dev dependency groups | `test`, `lint`, `docs`, `dev` |
 | Build | `hatchling` with `hatch-vcs` (versions from Git tags) |
@@ -631,6 +632,7 @@ the remaining items follow in phase 2 after the lecture.
 | 2026-11-06 | The streaming noise source belongs to M2 (it was described but assigned to no milestone; M1 needs only the `NoiseSource` interface, which `BrownianPath` implements). Its step-wise generation fits the iterated integrals of M2 |
 | 2026-11-06 | Third M1 test problem `BrownianMotionOnCircle`: dX = -σ²/2 X dt + σ J X dW in the plane with scalar noise; exact solution a rotation of x0 by σ(W(t) - W(t0)); the radius is invariant, and Euler–Maruyama drifts outwards in the mean square, E\|X_h^N\|² = \|x0\|²(1 + σ⁴h²/4)^N, which the tests check exactly |
 | 2026-11-16 | Literature check of Kanagawa (1988) by the maintainer (issue #14): Theorem 1, (1.6), gives strong order 1/2 uniformly in time in $L^p$ for every $p \ge 2$, but for coefficients that are bounded and Lipschitz continuous in $x$ and $t$. The Euler–Maruyama page states the $L^p$ row with exactly these assumptions and notes that the benchmark problems with linear coefficients are not covered; `Kanagawa1988` enters `references.bib` without the MR number, which the article does not show. A reference for $p > 2$ under linear growth is tracked in issue #20 |
+| 2026-12-22 | NumPy ≥ 2.1 instead of ≥ 1.26: the main namespace of older versions lacks parts of the Array API standard that NumSDE uses (`device` arguments before 2.0, `cumulative_sum` before 2.1), so passing the module itself as `backend` failed. A CI job tests the core dependencies at their lowest allowed versions, because the lockfile only covers recent ones |
 
 ## References
 

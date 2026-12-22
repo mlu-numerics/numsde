@@ -17,8 +17,10 @@ schemes for Itô stochastic differential equations
 together with tools for empirical strong and weak convergence studies and a
 benchmark suite for comparing new schemes with established ones.
 
-> **Status:** early development (milestone M0, foundations). The API is not
-> usable yet. See the [architecture and roadmap](docs/development/architecture.md).
+> **Status:** early development (milestone M1, core and Euler–Maruyama). SDEs can
+> be defined, simulated with the Euler–Maruyama scheme and examined in strong
+> convergence studies. There is no release yet, and the API may still change. See
+> the [architecture and roadmap](docs/development/architecture.md).
 
 ## Goals
 
